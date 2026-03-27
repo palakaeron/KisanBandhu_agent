@@ -1,0 +1,52 @@
+How the Kisan Bandhu Agent Answers Your Question
+
+1. User Input
+- The interactive CLI or example script sends a prompt such as:
+  "Location: Dehradun (Lat: 30.3165, Lon: 78.0322). Farmer query: ..."
+- This text is passed into the agent as the user message.
+
+2. Agent Orchestration
+- In kisan_bandhu/agent/orchestrator.py, get_orchestrator_agent() creates the agent.
+- It selects one of three LLM modes:
+  * Mock mode (simulated responses)
+  * Groq mode (real Groq API calls)
+  * OpenAI mode (real OpenAI API calls)
+- It also registers the following tools:
+  * weather_tool
+  * satellite_tool
+  * soil_tool
+  * crop_knowledge_tool
+  * government_schemes_tool
+
+3. Tool Execution
+- The agent can call tools during reasoning:
+  * weather_tool returns mock weather data
+  * soil_tool returns mock soil data
+  * satellite_tool returns mock NDVI/stress data
+  * government_schemes_tool returns mock government scheme information
+- crop_knowledge_tool is more advanced: it performs retrieval from the local knowledge base.
+
+4. Knowledge Retrieval
+- crop_knowledge_tool uses kisan_bandhu/rag/retriever.py.
+- The retriever loads the FAISS vector index and searches for relevant documents.
+- It sends the retrieved knowledge base text to the LLM as context.
+
+5. Final Answer Generation
+- The LLM receives:
+  * the original user query
+  * the location details
+  * the tool outputs
+  * any retrieved local knowledge
+- It then generates an answer using that combined information.
+
+6. What the answer is based on
+- The agent's answer is not purely live data.
+- It is mainly LLM reasoning built on:
+  * mock weather/soil/satellite data
+  * local knowledge from the RAG documents
+  * tool output structure
+  * your question and location prompt
+
+7. Important detail
+- Weather is not real weather data yet. It is simulated by weather_tool.
+- The most factual part comes from the local documents used by crop_knowledge_tool.

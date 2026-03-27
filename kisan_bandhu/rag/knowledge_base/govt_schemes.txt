@@ -1,0 +1,19 @@
+# Uttarakhand Government Agricultural Schemes
+
+## PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)
+- Benefit: Rs. 6,000 per year in three equal installments.
+- Eligibility: All landholding farmer families.
+- Website: pmkisan.gov.in
+
+## PM Fasal Bima Yojana (Crop Insurance)
+- Benefit: Insurance against crop failure due to natural calamities.
+- Premium: 2% for Kharif, 1.5% for Rabi crops.
+- Website: pmfby.gov.in
+
+## Uttarakhand State Millet Mission
+- Benefit: Promotion of Mandua and Jhingora; subsidies for seeds and value addition units.
+- Buyback guarantee @ MSP by State Govt.
+
+## Solar Pump Subsidy (PM-KUSUM)
+- Benefit: Up to 90% subsidy for small and marginal farmers in Uttarakhand.
+- Priority for hill areas without grid electricity.

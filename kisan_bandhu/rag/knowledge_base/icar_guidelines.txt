@@ -1,0 +1,8 @@
+# ICAR Uttarakhand Crop Suitability Guidelines
+
+- High-altitude regions (1,500m - 2,500m): Suitable for Apple, Walnut, Potato, and Off-season vegetables.
+- Mid-hills (1,000m - 1,500m): Good for Ginger, Turmeric, Mandarin Orange, and Peach.
+- Valley/Foothills (below 1,000m): Suitable for Rice-Wheat cropping system, Sugarcane, and Pulses.
+- Rainfed crops like Mandua (Finger Millet) and Jhingora (Barnyard Millet) are resilient for dry hill areas.
+- For acidic soils common in Uttarakhand hills, use of lime is recommended.
+- Rainwater harvesting is critical for irrigation in sloped terraces.

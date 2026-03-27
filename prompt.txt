@@ -1,0 +1,199 @@
+
+
+
+---
+
+You are an expert AI systems architect and Python developer specializing in agentic LLM systems.
+
+Build a **hackathon MVP** called **Kisan Bandhu** — an AI-powered climate intelligence system that generates hyper-local agricultural advisories for smallholder farmers in Uttarakhand, India.
+
+---
+
+## CONTEXT
+
+**Target users:** Smallholder farmers with limited income, digital literacy, and connectivity.
+**Core value:** Translate complex environmental data into simple, actionable farming advice in their language.
+
+---
+
+## WHAT TO BUILD
+
+A single **AI Orchestrator Agent** (LangChain ReAct agent) that:
+
+1. Accepts a farmer query (text)
+2. Decides which tools to call
+3. Aggregates results
+4. Retrieves relevant knowledge via RAG
+5. Reasons over all data
+6. Returns a structured, farmer-friendly advisory
+
+---
+
+## ARCHITECTURE
+
+```
+Farmer Query (Hindi/English)
+        ↓
+AI Orchestrator Agent  ←──── RAG Knowledge Base
+        ↓                    (ICAR guidelines, crop DB,
+   Tool Router                govt schemes, best practices)
+   ↙  ↓  ↓  ↘
+Weather  Satellite  Soil  Schemes
+ API      API       DB    DB
+        ↓
+  Data Aggregation + Reasoning
+        ↓
+  Structured Farm Advisory
+```
+
+---
+
+## TOOLS TO IMPLEMENT
+
+Implement each as a LangChain `Tool` with a mock/stub that returns realistic dummy data. Structure them so real APIs can be swapped in later.
+
+| Tool | Inputs | Returns |
+|---|---|---|
+| `WeatherTool` | lat, lon, days | rainfall, temp, humidity, alerts |
+| `SatelliteTool` | lat, lon | NDVI score, crop stress level |
+| `SoilTool` | lat, lon | soil type, moisture %, nutrients |
+| `CropKnowledgeTool` | query string | RAG results from knowledge base |
+| `GovernmentSchemesTool` | state, crop | eligible schemes, subsidies |
+
+---
+
+## RAG PIPELINE
+
+- **Vector DB:** FAISS (local, no external service needed)
+- **Embeddings:** OpenAI `text-embedding-ada-002` or HuggingFace `all-MiniLM-L6-v2`
+- **Knowledge base documents** (create 5–8 realistic sample chunks):
+  - ICAR crop suitability guidelines for Uttarakhand
+  - Wheat/rice/maize sowing windows and irrigation practices
+  - Common pest/disease advisories
+  - PM-KISAN and Fasal Bima Yojana scheme summaries
+- Expose as a LangChain `RetrievalQA` chain wrapped in a Tool
+
+---
+
+## ADVISORY OUTPUT FORMAT
+
+Every response must follow this exact structure:
+
+```
+🌾 KISAN BANDHU FARM ADVISORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📍 Location     : [District, Uttarakhand]
+🗓️  Date         : [Today's date]
+🌱 Crop Focus   : [Crop name]
+
+📊 SITUATION
+[2–3 sentences on current weather, soil, and NDVI conditions]
+
+⚠️  RISK
+[Identified climate or crop risks with severity: Low / Medium / High]
+
+✅ RECOMMENDATION
+[3–5 bullet points — concrete actions the farmer should take]
+
+🧠 REASONING
+[Transparent chain: Data point → inference → conclusion]
+
+💰 SCHEMES
+[1–2 relevant government schemes with application info]
+```
+
+---
+
+## EXPLAINABLE REASONING FORMAT
+
+The agent must produce a reasoning chain like:
+
+```
+• Rainfall forecast (48h): 85mm → HIGH moisture risk
+• Current soil moisture: 78% → already saturated
+• NDVI score: 0.42 → mild crop stress detected
+• Crop stage: pre-sowing wheat
+─────────────────────────────────
+→ Conclusion: Delay sowing by 5–7 days. Apply drainage measures.
+```
+
+---
+
+## AGENT FEATURES
+
+Implement these 6 capabilities:
+
+1. **Crop Recommendation** — suggest climate-resilient crops based on soil + weather
+2. **Climate Risk Prediction** — detect heavy rain, drought, frost, heatwave, landslide risk
+3. **Crop Health Monitoring** — interpret NDVI for stress detection and mitigation
+4. **RAG Farming Advisor** — answer pest/disease/practice questions from knowledge base
+5. **Government Scheme Finder** — match farmer location + crop to eligible schemes
+6. **Seasonal Farm Planner** — generate sowing → irrigation → harvest schedule
+
+---
+
+## TECH STACK
+
+```
+Backend    : FastAPI
+Agent      : LangChain ReAct (AgentExecutor)
+LLM        : GPT-4o-mini (OpenAI) or Gemini 1.5 Flash
+Embeddings : HuggingFace all-MiniLM-L6-v2 (free, local)
+Vector DB  : FAISS (local)
+Language   : Python 3.11+
+```
+
+---
+
+## CODE STRUCTURE TO GENERATE
+
+```
+kisan_bandhu/
+├── main.py                  # FastAPI app + endpoints
+├── agent/
+│   ├── orchestrator.py      # LangChain ReAct agent setup
+│   └── prompts.py           # System prompt + advisory template
+├── tools/
+│   ├── weather_tool.py      # WeatherTool (mock + real API stub)
+│   ├── satellite_tool.py    # SatelliteTool (NDVI mock)
+│   ├── soil_tool.py         # SoilTool (mock data)
+│   ├── crop_knowledge.py    # RAG tool wrapper
+│   └── schemes_tool.py      # Government schemes tool
+├── rag/
+│   ├── build_index.py       # Ingest docs → FAISS index
+│   ├── retriever.py         # RAG chain setup
+│   └── knowledge_base/      # Sample .txt knowledge docs
+│       ├── icar_guidelines.txt
+│       ├── crop_calendar.txt
+│       ├── pest_management.txt
+│       └── govt_schemes.txt
+├── models/
+│   └── schemas.py           # Pydantic request/response models
+├── config.py                # API keys, settings
+└── requirements.txt
+```
+
+---
+
+## GENERATE IN THIS ORDER
+
+1. `requirements.txt` and `config.py`
+2. All 4 knowledge base `.txt` files (realistic, Uttarakhand-specific content)
+3. `rag/build_index.py` and `rag/retriever.py`
+4. All 5 tool files
+5. `agent/prompts.py` and `agent/orchestrator.py`
+6. `models/schemas.py`
+7. `main.py` with these endpoints:
+   - `POST /advisory` — main farmer query endpoint
+   - `GET /health` — health check
+8. Three example farmer queries with expected advisory outputs
+
+---
+
+## CONSTRAINTS
+
+- Use **mock data** for all external APIs — clearly mark with `# MOCK` comments and add a `# TODO: replace with real API` stub
+- All monetary values in **INR**
+- Advisory text should be suitable for translation to Hindi
+- Keep each file **under 150 lines** — prioritize clarity over completeness
+- The system must be **runnable with a single `uvicorn main:app` command**

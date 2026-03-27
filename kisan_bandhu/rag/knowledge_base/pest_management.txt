@@ -1,0 +1,17 @@
+# Uttarakhand Pest Management
+
+## Brown Rust in Wheat
+- Symptoms: Orange-red pustules on leaves.
+- Control: Spray Propiconazole 25EC @ 1ml/L of water at first appearance.
+
+## Yellow Stem Borer in Rice
+- Symptoms: Dead hearts in vegetative stage, White heads in reproductive stage.
+- Control: Use Pheromone traps @ 2/acre. Spray Chlorantraniliprole 18.5 SC @ 0.4ml/L.
+
+## Late Blight in Potato
+- Symptoms: Water-soaked spots on leaves that turn brown/black.
+- Control: Spray Mancozeb @ 2.5g/L or Ridomil Gold @ 2g/L.
+- High risk during continuous rain and humidity > 90%.
+
+## Aphids on Vegetables
+- Control: Spray Neem Oil @ 5ml/L or Imidacloprid @ 0.5ml/L.

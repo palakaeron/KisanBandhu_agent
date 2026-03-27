@@ -1,0 +1,21 @@
+# Uttarakhand Crop Calendar
+
+## Wheat (Kharif)
+- Sowing Window: Oct 15 - Nov 30 (Irrigated), Oct 1 - Oct 31 (Rainfed)
+- Harvest: April - May
+- Irrigation: 4-6 times during CRI, Tillering, Flowering, and Milk stages.
+
+## Rice (Kharif)
+- Sowing Window: June 15 - July 15
+- Harvest: Oct - Nov
+- Maintain 5cm standing water in the field during the vegetative stage.
+
+## Finger Millet (Mandua)
+- Sowing: June - July
+- Harvest: Oct - Nov
+- No irrigation needed, but timely weeding is essential.
+
+## Maize
+- Sowing Window: May - June
+- Harvest: Aug - Sept
+- Prone to waterlogging; ensure proper drainage.
